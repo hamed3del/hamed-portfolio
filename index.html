@@ -7,6 +7,37 @@
 <meta name="description" content="Hamed — Web Developer. Portfolio of live websites, with links to connect on Facebook, Instagram, LinkedIn and Telegram." />
 <link rel="icon" href="data:," />
 <title>Hamed — Web Developer</title>
+<script>
+(function () {
+  var navigation = window.performance && performance.getEntriesByType
+    ? performance.getEntriesByType("navigation")[0]
+    : null;
+  var isReload = navigation
+    ? navigation.type === "reload"
+    : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+  if (!isReload) return;
+
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  if (window.location.hash) {
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+
+  function forceTop() {
+    var root = document.documentElement;
+    var previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  }
+
+  document.addEventListener("DOMContentLoaded", forceTop);
+  window.addEventListener("load", forceTop);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
