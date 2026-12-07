@@ -74,8 +74,6 @@
     transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent;
   }
   header.scrolled{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);padding-top:12px;padding-bottom:12px;border-color:var(--line)}
-  .logo{font-weight:900;font-size:1.25rem;letter-spacing:.04em;display:flex;align-items:center;gap:8px;min-height:44px}
-  .logo em{font-style:normal;color:var(--accent)}
   nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
   nav a{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:12px 2px}
   nav a::after{content:"";position:absolute;left:0;bottom:6px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.76,0,.24,1)}
@@ -88,7 +86,6 @@
     header{padding-left:16px;padding-right:16px}
     nav{gap:10px;flex-shrink:1;min-width:0}
     nav a{font-size:.64rem;letter-spacing:.04em;white-space:nowrap}
-    .logo{font-size:1.05rem}
   }
 
   /* ---------- Hero ---------- */
@@ -330,7 +327,6 @@
 <div id="cursor" aria-hidden="true"><span>OPEN</span></div>
 
 <header id="siteHeader">
-  <a class="logo" href="#top">HAMED<em>.</em></a>
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#work">Work</a>
